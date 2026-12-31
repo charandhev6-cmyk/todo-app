@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h1>{{ "Edit task" if task else "Add task" }}</h1>
+<form method="post" class="stack"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Title <input name="title" maxlength="100" required value="{{ task.title if task }}"></label>
+<label>Description <textarea name="description">{{ task.description if task }}</textarea></label>
+<label>Deadline <input type="date" name="deadline" value="{{ task.deadline if task }}"></label>
+<label>Priority <select name="priority">{% for p in ["Low","Medium","High"] %}<option {{ "selected" if p == (task.priority if task else "Medium") }}>{{ p }}</option>{% endfor %}</select></label>
+<button>Save task</button></form><p><a href="{{ url_for('dashboard') }}">Cancel</a></p>{% endblock %}

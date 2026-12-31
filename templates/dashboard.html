@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<div class="stats"><p><b>{{ total }}</b> Total</p><p><b>{{ pending|length }}</b> Pending</p><p><b>{{ done|length }}</b> Completed</p></div>
+<a class="add" href="{{ url_for('task_form') }}">Add task</a>
+{% for heading, items in [("Pending tasks", pending), ("Completed tasks", done)] %}<h2>{{ heading }}</h2>
+{% for t in items %}<article class="{{ t.priority }}{{ ' done' if t.completed }}">
+<h3>{{ t.title }}</h3><p>{{ t.description }}</p>
+<small>{{ t.priority }} priority, {{ "due " + t.deadline if t.deadline else "no deadline" }}</small>
+<div class="actions"><a href="{{ url_for('task_form', task_id=t.id) }}">Edit</a>
+{% for action, label in [("toggle", "Mark pending" if t.completed else "Mark completed"), ("delete", "Delete")] %}
+<form method="post" action="{{ url_for('task_action', task_id=t.id, action=action) }}" class="{{ action }}">
+<input type="hidden" name="csrf" value="{{ session.csrf }}"><button>{{ label }}</button></form>{% endfor %}</div></article>
+{% else %}<p>No tasks here yet.</p>{% endfor %}{% endfor %}{% endblock %}
